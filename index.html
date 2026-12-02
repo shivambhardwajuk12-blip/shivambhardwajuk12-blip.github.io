@@ -161,7 +161,7 @@ const draw = {
   [.5,.6,.7,.8,.9,1].forEach(v=>o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${pct(v)}</text>`);
   o+=`<line x1="${L}" x2="${W-R}" y1="${y(.95)}" y2="${y(.95)}" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="${W-R}" y="${y(.95)-6}" text-anchor="end" class="lab">95% target</text>`;
   const pts=AE.map(d=>[x(d[0]),y(d[1])]);o+=`<path d="M${pts[0][0]} ${y(.5)} L${pts.map(p=>p.join(' ')).join(' L')} L${pts.at(-1)[0]} ${y(.5)} Z" fill="var(--acc2)"/><path d="M${pts.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="var(--acc)" stroke-width="3"/>`;
-  [2008,2012,2016,2020,2025].forEach(v=>o+=`<text x="${x(v)}" y="${H-8}" text-anchor="middle">${v}</text>`);
+  [2008,2012,2016,2020,2025].forEach(v=>o+=`<text x="${x(v)}" y="${H-8}" text-anchor="${v===2025?'end':'middle'}">${v}</text>`);
   o+=`<circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="5" fill="var(--acc)"/><text x="${pts.at(-1)[0]-8}" y="${pts.at(-1)[1]+20}" text-anchor="end" class="lab">65%</text>`;return o},
  credit(s,W,H){const L=36,R=8,T=26,B=34,gw=(W-L-R)/5,y=v=>T+(H-T-B)*(1-v/.45);let o='';
   [0,.1,.2,.3,.4].forEach(v=>o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${pct(v)}</text>`);
