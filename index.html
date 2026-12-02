@@ -1,9 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shivam Bhardwaj Â· Data Analyst Portfolio</title>
+<title>Shivam Bhardwaj · Data Analyst Portfolio</title>
 <meta name="description" content="SQL, Power BI and Tableau projects on UK financial services, insurance and NHS data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -72,7 +72,7 @@ footer{color:var(--mute);font-size:14px}
 <header class="band"><div class="wrap hero">
   <div>
     <h1>Shivam Bhardwaj</h1>
-    <p class="role">Data Analyst Â· Glasgow, UK</p>
+    <p class="role">Data Analyst · Glasgow, UK</p>
     <p class="pitch">5+ years producing MI, KPI dashboards and regulatory reporting across financial services and insurance. MSc Finance &amp; Risk Analysis, University of Dundee. These four projects use real UK public data, and each starts from a business question.</p>
     <div class="chips"><span class="chip k">SQL</span><span class="chip k">Power BI</span><span class="chip k">Tableau</span><span class="chip">Advanced Excel</span><span class="chip">DAX</span><span class="chip">Data quality</span><span class="chip">Regulatory MI</span></div>
     <div class="links" id="links"></div>
@@ -98,7 +98,7 @@ const LINKEDIN = '';
 // -------------------------------------------------------------------------
 const repo = r => `https://github.com/${GH}/${r}`;
 const links = [['GitHub', `https://github.com/${GH}`]]; if (LINKEDIN) links.push(['LinkedIn', LINKEDIN]);
-document.getElementById('links').innerHTML = links.map(([t,u]) => `<a href="${u}">${t} â†’</a>`).join('');
+document.getElementById('links').innerHTML = links.map(([t,u]) => `<a href="${u}">${t} →</a>`).join('');
 
 const FCA=[["2019 H1",4.191,.561],["2019 H2",5.917,.532],["2020 H1",2.859,.529],["2020 H2",2.091,.55],["2021 H1",1.926,.597],["2021 H2",1.741,.595],["2022 H1",1.778,.621],["2022 H2",1.671,.609],["2023 H1",1.781,.615],["2023 H2",1.774,.592],["2024 H1",1.774,.573],["2024 H2",1.692,.573],["2025 H1",1.74,.585],["2025 H2",1.652,.562],["2026 H1",1.757,.553]];
 const AE=[[2008,.976],[2009,.973],[2010,.963],[2011,.951],[2012,.937],[2013,.926],[2014,.917],[2015,.924],[2016,.932],[2017,.921],[2018,.895],[2019,.874],[2020,.899],[2021,.8],[2022,.673],[2023,.664],[2024,.647],[2025,.65]];
@@ -108,30 +108,30 @@ const MOTOR={age:[["18-20",4.56],["21-25",1.81],["26-30",1.11],["31-40",.93],["4
              bm:[["50 (max bonus)",.67],["51-70",1.19],["71-100",1.82],["100+ (malus)",4.94]]};
 
 const P=[
- {id:'fca',repo:'fca-complaints-mi',n:'Project 1 Â· Banking & insurance Â· SQL + Power BI',
+ {id:'fca',repo:'fca-complaints-mi',n:'Project 1 · Banking & insurance · SQL + Power BI',
   h:'Complaints are down 70% since PPI, but firms still uphold 55% of them',
   q:'Which UK banks and insurers are getting worse on complaint volumes, uphold rates and 8-week closure, and in which products? Framed around the FCA Consumer Duty rules.',
-  f:['<b>5.9m â†’ 1.76m</b> complaints a half-year, from the PPI peak to 2026 H1','Uphold rate peaked at <b>62% in 2022 H1</b> and is still 55%','<b>6 firmâ€“product pairs</b> were in the worst uphold quartile in all 15 releases'],
+  f:['<b>5.9m → 1.76m</b> complaints a half-year, from the PPI peak to 2026 H1','Uphold rate peaked at <b>62% in 2022 H1</b> and is still 55%','<b>6 firm–product pairs</b> were in the worst uphold quartile in all 15 releases'],
   t:['DuckDB SQL','Star schema','Window functions','Power BI','DAX','15 messy Excel releases'],
-  ct:'Complaints opened per half-year (millions)',cs:'All firms in FCA firm-level data, 2019 H1 â€“ 2026 H1'},
- {id:'nhs',repo:'nhs-scotland-ae',n:'Project 2 Â· Public sector / NHS Â· SQL + Tableau',
-  h:'Scotlandâ€™s major A&Es see 63% of patients in 4 hours against a 95% target',
+  ct:'Complaints opened per half-year (millions)',cs:'All firms in FCA firm-level data, 2019 H1 – 2026 H1'},
+ {id:'nhs',repo:'nhs-scotland-ae',n:'Project 2 · Public sector / NHS · SQL + Tableau',
+  h:'Scotland’s major A&Es see 63% of patients in 4 hours against a 95% target',
   q:'Which health boards are furthest from the 95% four-hour target, is it getting worse, and when in the year is it worst?',
-  f:['Type 1 EDs fell from <b>96% (2010) to 63%</b> over the latest 12 months','12-hour waits up <b>15Ã—</b>: 0.35% of attendances in 2019, 5.3% in 2025','<b>NHS Lanarkshire is last at 51.6%</b>, down 25.5 points in 5 years'],
+  f:['Type 1 EDs fell from <b>96% (2010) to 63%</b> over the latest 12 months','12-hour waits up <b>15×</b>: 0.35% of attendances in 2019, 5.3% in 2025','<b>NHS Lanarkshire is last at 51.6%</b>, down 25.5 points in 5 years'],
   t:['DuckDB SQL','Board re-code mapping','Rolling 12-month windows','Reconciliation checks','Tableau Public'],
-  ct:'Patients seen within 4 hours, Type 1 emergency departments',cs:'Scotland, calendar years 2008â€“2025 Â· dashed line = 95% target'},
- {id:'credit',repo:'credit-risk-expected-loss',n:'Project 3 Â· Banking Â· SQL + Power BI',
+  ct:'Patients seen within 4 hours, Type 1 emergency departments',cs:'Scotland, calendar years 2008–2025 · dashed line = 95% target'},
+ {id:'credit',repo:'credit-risk-expected-loss',n:'Project 3 · Banking · SQL + Power BI',
   h:'18% of card accounts hold 39% of expected loss',
-  q:'Which cardholder segments carry the most default risk, and how much expected loss (probability of default Ã— loss given default Ã— exposure) sits in each risk grade under stress?',
-  f:['A transparent 5-factor scorecard gives grades <b>Aâ€“E from 8.5% to 56.9%</b> default rate (Gini 0.40)','Dormant accounts default at <b>24.7%</b>, above revolving customers (12.8%)','Power BI <b>what-if sliders</b> for LGD, CCF and PD stress'],
+  q:'Which cardholder segments carry the most default risk, and how much expected loss (probability of default × loss given default × exposure) sits in each risk grade under stress?',
+  f:['A transparent 5-factor scorecard gives grades <b>A–E from 8.5% to 56.9%</b> default rate (Gini 0.40)','Dormant accounts default at <b>24.7%</b>, above revolving customers (12.8%)','Power BI <b>what-if sliders</b> for LGD, CCF and PD stress'],
   t:['DuckDB SQL','UNPIVOT','Scorecard','Gini','Power BI what-if','PD / LGD / EAD'],
-  ct:'Share of accounts vs share of expected loss, by risk grade',cs:'30,000 credit card accounts Â· LGD 75%, CCF 50%'},
- {id:'motor',repo:'motor-insurance-claims',n:'Project 4 Â· Insurance Â· SQL + Tableau',
-  h:'A flat motor premium would undercharge young and malus drivers 4â€“5 times over',
+  ct:'Share of accounts vs share of expected loss, by risk grade',cs:'30,000 credit card accounts · LGD 75%, CCF 50%'},
+ {id:'motor',repo:'motor-insurance-claims',n:'Project 4 · Insurance · SQL + Tableau',
+  h:'A flat motor premium would undercharge young and malus drivers 4–5 times over',
   q:'Which driver and vehicle factors drive claim frequency and severity, and which segments would a single price undercharge most?',
-  f:['Malus drivers claim <b>37.6% a year vs 8.0%</b> at maximum bonus','18â€“20 year olds cost <b>4.6Ã—</b> the portfolio average','The top 1% of claims make up <b>38% of total cost</b>, so claims are capped at P99.5'],
+  f:['Malus drivers claim <b>37.6% a year vs 8.0%</b> at maximum bonus','18–20 year olds cost <b>4.6×</b> the portfolio average','The top 1% of claims make up <b>38% of total cost</b>, so claims are capped at P99.5'],
   t:['DuckDB SQL','Exposure-adjusted frequency','Severity capping','Relativities','Tableau Public'],
-  ct:'Pure-premium relativity (1.0 = portfolio average)',cs:'678,013 French motor TPL policies Â· claims capped at P99.5'}
+  ct:'Pure-premium relativity (1.0 = portfolio average)',cs:'678,013 French motor TPL policies · claims capped at P99.5'}
 ];
 
 document.getElementById('projects').innerHTML = P.map((p,i)=>`
@@ -154,7 +154,7 @@ const draw = {
  fca(s,W,H){const L=36,R=8,T=26,B=40,bw=(W-L-R)/FCA.length,y=v=>T+(H-T-B)*(1-v/6);let o='';
   [0,2,4,6].forEach(v=>o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}m</text>`);
   FCA.forEach((d,i)=>{const x=L+i*bw+bw*.12,w=bw*.76;o+=`<rect x="${x}" y="${y(d[1])}" width="${w}" height="${y(0)-y(d[1])}" fill="${i===1?'var(--acc)':'var(--ink)'}" opacity="${i===1?1:.82}"/>`;
-   if(i%(W<520?4:2)===0||i===FCA.length-1)o+=`<text x="${x+w/2}" y="${H-B+18}" text-anchor="middle">${d[0].replace('20','â€™')}</text>`});
+   if(i%(W<520?4:2)===0||i===FCA.length-1)o+=`<text x="${x+w/2}" y="${H-B+18}" text-anchor="middle">${d[0].replace('20','’')}</text>`});
   const x1=L+1.5*bw;o+=`<text x="${x1+8}" y="${y(5.917)+14}" class="lab">PPI deadline</text>`;
   const xl=L+(FCA.length-.5)*bw;o+=`<text x="${xl}" y="${y(1.757)-8}" text-anchor="end" class="lab">1.76m</text>`;return o},
  nhs(s,W,H){const L=40,R=12,T=16,B=30,x=v=>L+(W-L-R)*(v-2008)/17,y=v=>T+(H-T-B)*(1-(v-.5)/.5);let o='';
@@ -170,8 +170,8 @@ const draw = {
    o+=`<text x="${x+gw/2}" y="${H-B+18}" text-anchor="middle" class="lab">Grade ${g[0]}</text><text x="${x+gw/2}" y="${H-2}" text-anchor="middle">PD ${(g[1]*100).toFixed(1)}%</text>`});
   o+=`<rect x="${L+4}" y="4" width="10" height="10" fill="var(--mute)" opacity=".55"/><text x="${L+18}" y="13">accounts</text><rect x="${L+88}" y="4" width="10" height="10" fill="var(--acc)"/><text x="${L+102}" y="13">expected loss</text>`;return o},
  motor(s,W,H,k){const d=MOTOR[k],L=W<520?96:120,R=48,T=8,B=24,rh=(H-T-B)/d.length,x=v=>L+(W-L-R)*v/5;let o='';
-  [0,1,2,3,4,5].forEach(v=>o+=`<text x="${x(v)}" y="${H-6}" text-anchor="middle">${v}Ã—</text>`);
-  d.forEach((r,i)=>{const yy=T+i*rh,h=Math.min(rh*.66,26);o+=`<text x="${L-8}" y="${yy+rh/2+4}" text-anchor="end">${r[0]}</text><rect x="${L}" y="${yy+(rh-h)/2}" width="${x(r[1])-L}" height="${h}" fill="${r[1]>1?'var(--acc)':'var(--mute)'}" opacity="${r[1]>1?1:.55}"/><text x="${x(r[1])+6}" y="${yy+rh/2+4}" class="lab">${r[1].toFixed(2)}Ã—</text>`});
+  [0,1,2,3,4,5].forEach(v=>o+=`<text x="${x(v)}" y="${H-6}" text-anchor="middle">${v}×</text>`);
+  d.forEach((r,i)=>{const yy=T+i*rh,h=Math.min(rh*.66,26);o+=`<text x="${L-8}" y="${yy+rh/2+4}" text-anchor="end">${r[0]}</text><rect x="${L}" y="${yy+(rh-h)/2}" width="${x(r[1])-L}" height="${h}" fill="${r[1]>1?'var(--acc)':'var(--mute)'}" opacity="${r[1]>1?1:.55}"/><text x="${x(r[1])+6}" y="${yy+rh/2+4}" class="lab">${r[1].toFixed(2)}×</text>`});
   o+=`<line x1="${x(1)}" x2="${x(1)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="4 3"/>`;return o}
 };
 let motorKey='age';
@@ -179,7 +179,7 @@ const figs=[...document.querySelectorAll('.fig')];
 const render=()=>figs.forEach(f=>{const id=f.id.slice(4),s=f.querySelector('svg'),W=f.clientWidth,H=f.clientHeight;s.setAttribute('viewBox',`0 0 ${W} ${H}`);try{s.innerHTML=draw[id](s,W,H,motorKey)}catch(e){}});
 const ro=new ResizeObserver(render);figs.forEach(f=>ro.observe(f));
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{motorKey=b.dataset.k;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-document.getElementById('dumb').innerHTML='<p style="margin:4px 0 6px">By board: <b style="color:var(--acc)">â—</b> latest 12 months, <b style="color:var(--mute)">â—</b> 5 years earlier</p>'+BOARDS.map(b=>{const px=v=>((v-.45)/.55*100).toFixed(1)+'%';
+document.getElementById('dumb').innerHTML='<p style="margin:4px 0 6px">By board: <b style="color:var(--acc)">●</b> latest 12 months, <b style="color:var(--mute)">●</b> 5 years earlier</p>'+BOARDS.map(b=>{const px=v=>((v-.45)/.55*100).toFixed(1)+'%';
   return `<div class="dr"><span>${b[0]}</span><div class="tr"><div class="ln" style="left:${px(b[1])};width:calc(${px(b[2])} - ${px(b[1])})"></div><div class="tg" style="left:${px(.95)}"></div><div class="a" style="left:${px(b[2])}"></div><div class="b" style="left:${px(b[1])}"></div></div><span>${pct(b[1])}</span></div>`}).join('');
 }
 </script>
