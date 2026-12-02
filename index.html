@@ -1,0 +1,187 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shivam Bhardwaj Â· Data Analyst Portfolio</title>
+<meta name="description" content="SQL, Power BI and Tableau projects on UK financial services, insurance and NHS data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an analyst's annual-report-style portfolio for hiring managers
+   IDEA each project is a page of an annual report: finding as headline, one solid chart, three numbers
+   PICTURE a real chart per project drawn from the project's SQL output
+   COLOUR white / near-black ink / vermilion as the one chart mass; night on #120d0b
+   TYPE Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT header band with name + skills; then each project as a two-column spread (text | chart), stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#14110f,#f4efec);--mute:light-dark(#5f5853,#b3aaa4);--rule:light-dark(#e7e2de,#2c2420);--acc:#ff4a1c;--acc2:light-dark(#ffd9cc,#5a2414);--panel:light-dark(#faf7f5,#1a1411)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:"Sofia Sans Condensed",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0}
+h1{font-size:clamp(44px,7vw,84px)}
+h2{font-size:clamp(30px,3.6vw,46px);max-width:18ch}
+a{color:inherit;text-underline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end;border-bottom:1px solid var(--rule)}
+.role{font-size:20px;margin:10px 0 0;color:var(--mute)}
+.pitch{font-size:18px;max-width:54ch;margin:18px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{border:1px solid var(--rule);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.chip.k{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.stat b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:clamp(40px,5vw,60px);line-height:1;color:var(--acc)}
+.stat span{font-size:14px;color:var(--mute)}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-weight:600}
+.proj{border-bottom:1px solid var(--rule)}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.num{font-size:14px;color:var(--mute);margin:0 0 10px}
+.q{color:var(--mute);margin:14px 0 18px;max-width:60ch}
+ol{margin:0;padding-left:20px}
+ol li{margin-bottom:8px}
+ol b{font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--ink);font-weight:600;text-decoration:none}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--acc)}
+.chart{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.chart h3{font-size:16px;margin:0 0 2px}
+.chart p{margin:0;font-size:14px;color:var(--mute)}
+.fig{position:relative;height:300px;margin-top:10px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Instrument Sans",system-ui,sans-serif;font-size:13px;fill:var(--mute)}
+svg .lab{fill:var(--ink);font-weight:600}
+.dumb{margin-top:14px;display:grid;gap:5px}
+.dr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:13px}
+.dr .tr{position:relative;height:14px}
+.dr .ln{position:absolute;top:6px;height:2px;background:var(--rule)}
+.dr .a{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;background:var(--mute);margin-left:-5px}
+.dr .b{position:absolute;top:1px;width:12px;height:12px;border-radius:50%;background:var(--acc);margin-left:-6px}
+.dr .tg{position:absolute;top:-2px;bottom:-2px;border-left:2px dashed var(--ink);opacity:.5}
+.dr span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.seg{display:flex;gap:6px;margin-top:10px}
+.seg button{font:600 14px "Instrument Sans",sans-serif;min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:860px){.hero,.spread{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dr{grid-template-columns:7em minmax(0,1fr) 3em}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Shivam Bhardwaj</h1>
+    <p class="role">Data Analyst Â· Glasgow, UK</p>
+    <p class="pitch">5+ years producing MI, KPI dashboards and regulatory reporting across financial services and insurance. MSc Finance &amp; Risk Analysis, University of Dundee. These four projects use real UK public data, and each starts from a business question.</p>
+    <div class="chips"><span class="chip k">SQL</span><span class="chip k">Power BI</span><span class="chip k">Tableau</span><span class="chip">Advanced Excel</span><span class="chip">DAX</span><span class="chip">Data quality</span><span class="chip">Regulatory MI</span></div>
+    <div class="links" id="links"></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>4</b><span>end-to-end projects</span></div>
+    <div class="stat"><b>760k+</b><span>rows modelled in SQL</span></div>
+    <div class="stat"><b>24</b><span>automated data-quality checks</span></div>
+    <div class="stat"><b>3</b><span>sectors: banking, insurance, NHS</span></div>
+  </div>
+</div></header>
+
+<main id="projects"></main>
+
+<footer class="band"><div class="wrap">All data is public and openly licensed: FCA, Public Health Scotland, UCI Machine Learning Repository, OpenML. Charts on this page are drawn from each project's SQL output.</div></footer>
+
+<script>
+{
+// ---- edit these once accounts exist -------------------------------------
+const GH = 'shivambhardwajuk12-blip';
+const DASH = { fca:'', nhs:'', credit:'', motor:'' };   // paste Power BI / Tableau Public links here
+const LINKEDIN = '';
+// -------------------------------------------------------------------------
+const repo = r => `https://github.com/${GH}/${r}`;
+const links = [['GitHub', `https://github.com/${GH}`]]; if (LINKEDIN) links.push(['LinkedIn', LINKEDIN]);
+document.getElementById('links').innerHTML = links.map(([t,u]) => `<a href="${u}">${t} â†’</a>`).join('');
+
+const FCA=[["2019 H1",4.191,.561],["2019 H2",5.917,.532],["2020 H1",2.859,.529],["2020 H2",2.091,.55],["2021 H1",1.926,.597],["2021 H2",1.741,.595],["2022 H1",1.778,.621],["2022 H2",1.671,.609],["2023 H1",1.781,.615],["2023 H2",1.774,.592],["2024 H1",1.774,.573],["2024 H2",1.692,.573],["2025 H1",1.74,.585],["2025 H2",1.652,.562],["2026 H1",1.757,.553]];
+const AE=[[2008,.976],[2009,.973],[2010,.963],[2011,.951],[2012,.937],[2013,.926],[2014,.917],[2015,.924],[2016,.932],[2017,.921],[2018,.895],[2019,.874],[2020,.899],[2021,.8],[2022,.673],[2023,.664],[2024,.647],[2025,.65]];
+const BOARDS=[["Western Isles",.94,.969],["Orkney",.93,.961],["Tayside",.88,.95],["Shetland",.839,.983],["Highland",.796,.922],["Dumfries & Galloway",.732,.873],["Fife",.713,.889],["Gr. Glasgow & Clyde",.682,.868],["Borders",.661,.82],["Lothian",.652,.813],["Grampian",.631,.864],["Ayrshire & Arran",.618,.829],["Forth Valley",.595,.832],["Lanarkshire",.516,.771]];
+const GRADES=[["A",.085,.242,.14],["B",.109,.196,.124],["C",.175,.293,.242],["D",.276,.087,.11],["E",.569,.183,.385]];
+const MOTOR={age:[["18-20",4.56],["21-25",1.81],["26-30",1.11],["31-40",.93],["41-50",.98],["51-65",.9],["66+",.85]],
+             bm:[["50 (max bonus)",.67],["51-70",1.19],["71-100",1.82],["100+ (malus)",4.94]]};
+
+const P=[
+ {id:'fca',repo:'fca-complaints-mi',n:'Project 1 Â· Banking & insurance Â· SQL + Power BI',
+  h:'Complaints are down 70% since PPI, but firms still uphold 55% of them',
+  q:'Which UK banks and insurers are getting worse on complaint volumes, uphold rates and 8-week closure, and in which products? Framed around the FCA Consumer Duty rules.',
+  f:['<b>5.9m â†’ 1.76m</b> complaints a half-year, from the PPI peak to 2026 H1','Uphold rate peaked at <b>62% in 2022 H1</b> and is still 55%','<b>6 firmâ€“product pairs</b> were in the worst uphold quartile in all 15 releases'],
+  t:['DuckDB SQL','Star schema','Window functions','Power BI','DAX','15 messy Excel releases'],
+  ct:'Complaints opened per half-year (millions)',cs:'All firms in FCA firm-level data, 2019 H1 â€“ 2026 H1'},
+ {id:'nhs',repo:'nhs-scotland-ae',n:'Project 2 Â· Public sector / NHS Â· SQL + Tableau',
+  h:'Scotlandâ€™s major A&Es see 63% of patients in 4 hours against a 95% target',
+  q:'Which health boards are furthest from the 95% four-hour target, is it getting worse, and when in the year is it worst?',
+  f:['Type 1 EDs fell from <b>96% (2010) to 63%</b> over the latest 12 months','12-hour waits up <b>15Ã—</b>: 0.35% of attendances in 2019, 5.3% in 2025','<b>NHS Lanarkshire is last at 51.6%</b>, down 25.5 points in 5 years'],
+  t:['DuckDB SQL','Board re-code mapping','Rolling 12-month windows','Reconciliation checks','Tableau Public'],
+  ct:'Patients seen within 4 hours, Type 1 emergency departments',cs:'Scotland, calendar years 2008â€“2025 Â· dashed line = 95% target'},
+ {id:'credit',repo:'credit-risk-expected-loss',n:'Project 3 Â· Banking Â· SQL + Power BI',
+  h:'18% of card accounts hold 39% of expected loss',
+  q:'Which cardholder segments carry the most default risk, and how much expected loss (probability of default Ã— loss given default Ã— exposure) sits in each risk grade under stress?',
+  f:['A transparent 5-factor scorecard gives grades <b>Aâ€“E from 8.5% to 56.9%</b> default rate (Gini 0.40)','Dormant accounts default at <b>24.7%</b>, above revolving customers (12.8%)','Power BI <b>what-if sliders</b> for LGD, CCF and PD stress'],
+  t:['DuckDB SQL','UNPIVOT','Scorecard','Gini','Power BI what-if','PD / LGD / EAD'],
+  ct:'Share of accounts vs share of expected loss, by risk grade',cs:'30,000 credit card accounts Â· LGD 75%, CCF 50%'},
+ {id:'motor',repo:'motor-insurance-claims',n:'Project 4 Â· Insurance Â· SQL + Tableau',
+  h:'A flat motor premium would undercharge young and malus drivers 4â€“5 times over',
+  q:'Which driver and vehicle factors drive claim frequency and severity, and which segments would a single price undercharge most?',
+  f:['Malus drivers claim <b>37.6% a year vs 8.0%</b> at maximum bonus','18â€“20 year olds cost <b>4.6Ã—</b> the portfolio average','The top 1% of claims make up <b>38% of total cost</b>, so claims are capped at P99.5'],
+  t:['DuckDB SQL','Exposure-adjusted frequency','Severity capping','Relativities','Tableau Public'],
+  ct:'Pure-premium relativity (1.0 = portfolio average)',cs:'678,013 French motor TPL policies Â· claims capped at P99.5'}
+];
+
+document.getElementById('projects').innerHTML = P.map((p,i)=>`
+<section class="band proj" id="${p.id}"><div class="wrap spread">
+  <div>
+    <p class="num">${p.n}</p>
+    <h2>${p.h}</h2>
+    <p class="q">${p.q}</p>
+    <ol>${p.f.map(x=>`<li>${x}</li>`).join('')}</ol>
+    <div class="tools">${p.t.map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+    <div class="cta">${DASH[p.id]?`<a class="btn p" href="${DASH[p.id]}">Open live dashboard</a>`:''}<a class="btn${DASH[p.id]?'':' p'}" href="${repo(p.repo)}">SQL, data &amp; write-up on GitHub</a></div>
+  </div>
+  <div class="chart"><h3>${p.ct}</h3><p>${p.cs}</p>
+    ${p.id==='motor'?'<div class="seg"><button aria-pressed="true" data-k="age">Driver age</button><button aria-pressed="false" data-k="bm">Bonus-malus</button></div>':''}
+    <div class="fig" id="fig-${p.id}"><svg></svg></div>${p.id==='nhs'?'<div class="dumb" id="dumb"></div>':''}</div>
+</div></section>`).join('');
+
+const pct=v=>Math.round(v*100)+'%';
+const draw = {
+ fca(s,W,H){const L=36,R=8,T=26,B=40,bw=(W-L-R)/FCA.length,y=v=>T+(H-T-B)*(1-v/6);let o='';
+  [0,2,4,6].forEach(v=>o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}m</text>`);
+  FCA.forEach((d,i)=>{const x=L+i*bw+bw*.12,w=bw*.76;o+=`<rect x="${x}" y="${y(d[1])}" width="${w}" height="${y(0)-y(d[1])}" fill="${i===1?'var(--acc)':'var(--ink)'}" opacity="${i===1?1:.82}"/>`;
+   if(i%(W<520?4:2)===0||i===FCA.length-1)o+=`<text x="${x+w/2}" y="${H-B+18}" text-anchor="middle">${d[0].replace('20','â€™')}</text>`});
+  const x1=L+1.5*bw;o+=`<text x="${x1+8}" y="${y(5.917)+14}" class="lab">PPI deadline</text>`;
+  const xl=L+(FCA.length-.5)*bw;o+=`<text x="${xl}" y="${y(1.757)-8}" text-anchor="end" class="lab">1.76m</text>`;return o},
+ nhs(s,W,H){const L=40,R=12,T=16,B=30,x=v=>L+(W-L-R)*(v-2008)/17,y=v=>T+(H-T-B)*(1-(v-.5)/.5);let o='';
+  [.5,.6,.7,.8,.9,1].forEach(v=>o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${pct(v)}</text>`);
+  o+=`<line x1="${L}" x2="${W-R}" y1="${y(.95)}" y2="${y(.95)}" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="${W-R}" y="${y(.95)-6}" text-anchor="end" class="lab">95% target</text>`;
+  const pts=AE.map(d=>[x(d[0]),y(d[1])]);o+=`<path d="M${pts[0][0]} ${y(.5)} L${pts.map(p=>p.join(' ')).join(' L')} L${pts.at(-1)[0]} ${y(.5)} Z" fill="var(--acc2)"/><path d="M${pts.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="var(--acc)" stroke-width="3"/>`;
+  [2008,2012,2016,2020,2025].forEach(v=>o+=`<text x="${x(v)}" y="${H-8}" text-anchor="middle">${v}</text>`);
+  o+=`<circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="5" fill="var(--acc)"/><text x="${pts.at(-1)[0]-8}" y="${pts.at(-1)[1]+20}" text-anchor="end" class="lab">65%</text>`;return o},
+ credit(s,W,H){const L=36,R=8,T=26,B=34,gw=(W-L-R)/5,y=v=>T+(H-T-B)*(1-v/.45);let o='';
+  [0,.1,.2,.3,.4].forEach(v=>o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${pct(v)}</text>`);
+  GRADES.forEach((g,i)=>{const x=L+i*gw,w=gw*.32;
+   o+=`<rect x="${x+gw*.16}" y="${y(g[2])}" width="${w}" height="${y(0)-y(g[2])}" fill="var(--mute)" opacity=".55"/><rect x="${x+gw*.16+w+3}" y="${y(g[3])}" width="${w}" height="${y(0)-y(g[3])}" fill="var(--acc)"/>`;
+   o+=`<text x="${x+gw/2}" y="${H-B+18}" text-anchor="middle" class="lab">Grade ${g[0]}</text><text x="${x+gw/2}" y="${H-2}" text-anchor="middle">PD ${(g[1]*100).toFixed(1)}%</text>`});
+  o+=`<rect x="${L+4}" y="4" width="10" height="10" fill="var(--mute)" opacity=".55"/><text x="${L+18}" y="13">accounts</text><rect x="${L+88}" y="4" width="10" height="10" fill="var(--acc)"/><text x="${L+102}" y="13">expected loss</text>`;return o},
+ motor(s,W,H,k){const d=MOTOR[k],L=W<520?96:120,R=48,T=8,B=24,rh=(H-T-B)/d.length,x=v=>L+(W-L-R)*v/5;let o='';
+  [0,1,2,3,4,5].forEach(v=>o+=`<text x="${x(v)}" y="${H-6}" text-anchor="middle">${v}Ã—</text>`);
+  d.forEach((r,i)=>{const yy=T+i*rh,h=Math.min(rh*.66,26);o+=`<text x="${L-8}" y="${yy+rh/2+4}" text-anchor="end">${r[0]}</text><rect x="${L}" y="${yy+(rh-h)/2}" width="${x(r[1])-L}" height="${h}" fill="${r[1]>1?'var(--acc)':'var(--mute)'}" opacity="${r[1]>1?1:.55}"/><text x="${x(r[1])+6}" y="${yy+rh/2+4}" class="lab">${r[1].toFixed(2)}Ã—</text>`});
+  o+=`<line x1="${x(1)}" x2="${x(1)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="4 3"/>`;return o}
+};
+let motorKey='age';
+const figs=[...document.querySelectorAll('.fig')];
+const render=()=>figs.forEach(f=>{const id=f.id.slice(4),s=f.querySelector('svg'),W=f.clientWidth,H=f.clientHeight;s.setAttribute('viewBox',`0 0 ${W} ${H}`);try{s.innerHTML=draw[id](s,W,H,motorKey)}catch(e){}});
+const ro=new ResizeObserver(render);figs.forEach(f=>ro.observe(f));
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{motorKey=b.dataset.k;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.getElementById('dumb').innerHTML='<p style="margin:4px 0 6px">By board: <b style="color:var(--acc)">â—</b> latest 12 months, <b style="color:var(--mute)">â—</b> 5 years earlier</p>'+BOARDS.map(b=>{const px=v=>((v-.45)/.55*100).toFixed(1)+'%';
+  return `<div class="dr"><span>${b[0]}</span><div class="tr"><div class="ln" style="left:${px(b[1])};width:calc(${px(b[2])} - ${px(b[1])})"></div><div class="tg" style="left:${px(.95)}"></div><div class="a" style="left:${px(b[2])}"></div><div class="b" style="left:${px(b[1])}"></div></div><span>${pct(b[1])}</span></div>`}).join('');
+}
+</script>
+</body>
+</html>
